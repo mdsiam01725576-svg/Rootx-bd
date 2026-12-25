@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fastboot standard Google interface (Vendor 0x18D1) -->
+    <usb-device vendor-id="6353" />
+    <!-- Xiaomi Inc. (Vendor 0x2717) -->
+    <usb-device vendor-id="10007" />
+    <!-- MediaTek Fastboot / Preloader (Vendor 0x0E8D) -->
+    <usb-device vendor-id="3725" />
+    <!-- Qualcomm (Vendor 0x05C6) -->
+    <usb-device vendor-id="1478" />
+    <!-- Fastboot Interface Class -->
+    <usb-device class="255" subclass="66" protocol="3" />
+    <!-- ADB / Mi Assistant Interface Class -->
+    <usb-device class="255" subclass="66" protocol="1" />
+</resources>

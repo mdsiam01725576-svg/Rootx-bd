@@ -1,0 +1,6 @@
+{
+  "name": "Unlock Tool",
+  "description": "Termux-style Xiaomi bootloader unlock, Fastboot ROM flasher, Mi Assistant, firmware extractor, and unlock permission tool.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

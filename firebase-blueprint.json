@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global runtime configuration controlled by admin.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceMessage": { "type": "string" },
+        "latestVersion": { "type": "string" },
+        "disabledFeatures": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Clients submit FieldValue.serverTimestamp()" }
+      },
+      "required": ["maintenanceMode", "maintenanceMessage", "latestVersion", "disabledFeatures", "updatedAt"]
+    },
+    "LicenseKey": {
+      "title": "LicenseKey",
+      "description": "Admin-managed license key metadata storing only SHA-256 key hash.",
+      "type": "object",
+      "properties": {
+        "keyHash": { "type": "string" },
+        "keyHint": { "type": "string" },
+        "label": { "type": "string" },
+        "maxDevices": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "keyVersion": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Clients submit FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Clients submit FieldValue.serverTimestamp()" }
+      },
+      "required": ["keyHash", "keyHint", "label", "maxDevices", "active", "keyVersion", "expiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "KeyLookup": {
+      "title": "KeyLookup",
+      "description": "Direct SHA-256 lookup doc enforcing 1-key-1-device binding without exposing list access.",
+      "type": "object",
+      "properties": {
+        "keyId": { "type": "string" },
+        "keyHint": { "type": "string" },
+        "label": { "type": "string" },
+        "active": { "type": "boolean" },
+        "maxDevices": { "type": "integer" },
+        "keyVersion": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "boundDeviceHash": { "type": "string" },
+        "boundUserId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Clients submit FieldValue.serverTimestamp()" }
+      },
+      "required": ["keyId", "keyHint", "label", "active", "maxDevices", "keyVersion", "expiresAtMillis", "boundDeviceHash", "boundUserId", "updatedAt"]
+    },
+    "BoundDevice": {
+      "title": "BoundDevice",
+      "description": "Activated Android device record scoped to its owner UID and controlled by admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "shortDeviceId": { "type": "string" },
+        "licenseKeyId": { "type": "string" },
+        "keyHash": { "type": "string" },
+        "keyVersion": { "type": "integer" },
+        "deviceModel": { "type": "string" },
+        "manufacturer": { "type": "string" },
+        "androidVersion": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REVOKED", "BANNED"] },
+        "lastUsbMode": { "type": "string" },
+        "lastRootDetected": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Clients submit FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Clients submit FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "shortDeviceId", "licenseKeyId", "keyHash", "keyVersion", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit entry.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "detail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Clients submit FieldValue.serverTimestamp()" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "target", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "AppConfig" },
+      "description": "Global maintenance mode, latest version, and module toggles."
+    },
+    "/licenseKeys/{keyId}": {
+      "schema": { "$ref": "LicenseKey" },
+      "description": "Admin-only license key records."
+    },
+    "/keyLookups/{keyHash}": {
+      "schema": { "$ref": "KeyLookup" },
+      "description": "Direct SHA-256 key lookup records enforcing 1-key-1-device binding."
+    },
+    "/devices/{deviceHash}": {
+      "schema": { "$ref": "BoundDevice" },
+      "description": "Bound Android devices owned by authenticated users and moderated by admin."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "AuditLog" },
+      "description": "Immutable audit log of admin mutations."
+    }
+  }
+}

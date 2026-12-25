@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Unlock Tool</string>
+    <string name="usb_permission_denied">USB permission was denied. Reconnect OTG and allow access.</string>
+</resources>

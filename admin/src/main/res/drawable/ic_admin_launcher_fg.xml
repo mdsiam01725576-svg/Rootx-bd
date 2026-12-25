@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Neon shield outline -->
+    <path
+        android:fillColor="#120726"
+        android:strokeColor="#00F0FF"
+        android:strokeWidth="3.5"
+        android:pathData="M54,22 L78,31 L78,53 C78,68 68,79 54,86 C40,79 30,68 30,53 L30,31 Z" />
+    <!-- Inner magenta crown / key crest -->
+    <path
+        android:fillColor="#FF2ED1"
+        android:pathData="M41,47 L46,38 L54,44 L62,38 L67,47 L64,53 L44,53 Z" />
+    <!-- Keyhole bar -->
+    <path
+        android:fillColor="#00F5A0"
+        android:pathData="M51,57 h6 v13 h-6 z" />
+    <path
+        android:fillColor="#00F5A0"
+        android:pathData="M54,55 a5,5 0 1,0 0,10 a5,5 0 1,0 0,-10 z" />
+</vector>
